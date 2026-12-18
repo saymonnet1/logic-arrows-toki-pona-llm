@@ -28,17 +28,9 @@ dot:
   st a, acc_hi_s
   ldi d, 0
 dot_loop:
-  ld a, abase_s
-  add a, d
-  mov b, a
-  ld a, b
-  st a, xb_s
   ldi c, 0xE0
   add c, d
   ld a, c
-  st a, wb_s
-
-  ld a, wb_s
   ldi b, 0x08
   and b, a
   ldi c, 0x07
@@ -46,7 +38,10 @@ dot_loop:
   st b, sgn_s
   st c, wmag_s
 
-  ld a, xb_s
+  ld a, abase_s
+  add a, d
+  mov b, a
+  ld a, b
   ldi b, 0x08
   and b, a
   ldi c, 0x07
@@ -54,12 +49,16 @@ dot_loop:
 
   ld a, sgn_s
   xor b, a
+  neg b
+  sar b
+  sar b
+  sar b
+  st b, sgn_s
+  ld b, wmag_s
 
   jmp dot_after_ports
 port_pad db 0,0,0,0,0,0
 dot_after_ports:
-  st b, sgn_s
-  ld b, wmag_s
   mov a, c
   shl a
   shl a
@@ -71,28 +70,19 @@ dot_after_ports:
   ld a, b
 
   ld b, sgn_s
-  test b
-  jz dot_pos
+  test a
+  jnz dot_nz
+  clr b
+dot_nz:
+  xor a, b
+  sub a, b
+  ld c, acc_lo_s
+  add c, a
+  st c, acc_lo_s
+  ld c, acc_hi_s
+  adc c, b
+  st c, acc_hi_s
 
-  ld b, acc_lo_s
-  sub b, a
-  st b, acc_lo_s
-  ld b, acc_hi_s
-  ldi c, 0
-  sbb b, c
-  st b, acc_hi_s
-  jmp dot_next
-
-dot_pos:
-  ld b, acc_lo_s
-  add b, a
-  st b, acc_lo_s
-  ld b, acc_hi_s
-  ldi c, 0
-  adc b, c
-  st b, acc_hi_s
-
-dot_next:
   inc d
   ldi a, 16
   cmp d, a
@@ -104,6 +94,18 @@ dot_next:
   ld c, acc_hi_s
   st a, 0x3F
   jmp d
+
+; Копировать один байт: A=банк-источник, B=адрес источника,
+; C=адрес в scratch-банке, D=адрес возврата в банк 1.
+copy_byte:
+  st a, 0x3F
+  ld a, b
+  ldi b, 2
+  st b, 0x3F
+  st a, c
+  ldi a, 1
+  st a, 0x3F
+  jmp d
 '''.strip()
 
 MAIN = r'''
@@ -111,6 +113,25 @@ MAIN = r'''
 main:
   ldi a, 5
   st a, 0x3E
+  ldi a, 0
+  st a, idx
+
+copy_loop:
+  ld a, idx
+  ldi b, 0xE0
+  add b, a
+  mov c, b
+  ldi a, 3
+  ldi d, copy_ret
+  jmp copy_byte
+copy_ret:
+  ld a, idx
+  inc a
+  st a, idx
+  ldi b, 16
+  cmp a, b
+  jnz copy_loop
+
   ldi a, 0xD0
   ldi b, 1
   ldi c, after_dot
@@ -123,6 +144,8 @@ after_dot:
   ldi a, 0x2E
   st a, 0x3C
   hlt
+
+idx db 0
 '''.strip()
 
 
@@ -161,8 +184,9 @@ def main():
     act_x, act_h, weights, expected_x, expected_h = build_pattern()
     expected = expected_x if base == "x" else expected_h
     abase = "0xC0" if base == "x" else "0xD0"
-    data = table + act_x + act_h + weights
+    data = table + act_x + act_h + [0] * 16
     data += [0] * (112 - len(data))
+    bank3 = [0] * 96 + weights + [0] * 16
     main_code = MAIN.replace("  ldi a, 0xD0", f"  ldi a, {abase}")
     source = "\n".join([
         "; dot-product microkernel test",
@@ -170,8 +194,6 @@ def main():
         main_code,
         ".bank 2",
         db_lines(data, prefix="dot_test_bank2"),
-        "  xb_s db 0",
-        "  wb_s db 0",
         "  wmag_s db 0",
         "  sgn_s db 0",
         "  acc_lo_s db 0",
@@ -179,6 +201,8 @@ def main():
         "  abase_s db 0",
         "  retbank_s db 0",
         "  retaddr_s db 0",
+        ".bank 3",
+        db_lines(bank3, prefix="dot_test_bank3"),
         "",
     ])
     with open(OUT, "w", encoding="utf-8") as f:
