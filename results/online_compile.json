@@ -1,0 +1,16 @@
+{
+  "local_asm": "tokipona_gru_v2.asm",
+  "online_asm": "tokipona_gru_v2_online.asm",
+  "diskette": "tokipona_gru_v2.arrows",
+  "online_compiler": "chubrik/arrows-compiler@e1c6d7bca71cbb5fdea4cec197fb22c059e3d12c",
+  "target": "v2-chubrik-32kb",
+  "errors": 0,
+  "online_byte_count": 32730,
+  "local_byte_count": 32768,
+  "identical_prefix_bytes": 32730,
+  "local_trailing_padding_bytes": 38,
+  "build_tools": [
+    "tools/build_online.py",
+    "tools/make_arrows.mjs"
+  ]
+}

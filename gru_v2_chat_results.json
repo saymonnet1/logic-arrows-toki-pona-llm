@@ -1,5 +1,5 @@
 {
-  "artifact": "tokipona_gru_v2_chat.asm",
+  "artifact": "tokipona_gru_v2.asm",
   "max_new": 24,
   "terminal": [
     12,

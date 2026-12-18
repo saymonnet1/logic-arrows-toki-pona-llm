@@ -406,7 +406,7 @@ tenpo pini la, tenpo pini la,
 
 ## Чат-режим
 
-Добавлен `tokipona_gru_v2_chat.asm` с вводом слов:
+Добавлен `tokipona_gru_v2.asm` с вводом слов:
 
 - терминал 12×4; нижняя строка — ввод, верхние три — история ответов;
 - банк 1 — буфер строки (24 символа), служебные процедуры ввода;
@@ -431,6 +431,23 @@ Bank 252: 128 (не используется)
 между репликами. Проверка: `v2/test_chat_engine.py`, результаты:
 `gru_v2_chat_results.json`.
 
+
+## Онлайн-компилятор
+
+`tokipona_gru_v2_online.asm` — вариант чата для онлайн-компилятора:
+именованные банки, пропущенный банк 252 заполнен нулями, директивы
+`.set_terminal_*` удалены. Сборка:
+
+```bash
+python3 tools/build_online.py
+ARROWS_COMPILER=/path/to/arrows-compiler node tools/make_arrows.mjs
+```
+
+Проверка через `chubrik/arrows-compiler` (цель `v2-chubrik-32kb`): 0 ошибок,
+32730 байт; локальная сборка — 32768 байт с нулевым хвостом, полезная часть
+совпадает. Результат: `tokipona_gru_v2.arrows`,
+`results/online_compile.json`.
+
 ## Итог
 
 Этап переноса на Chubrik v2 завершён:
@@ -439,9 +456,11 @@ Bank 252: 128 (не используется)
 - output head и argmax;
 - многошаговый token engine;
 - вывод слов в терминал;
-- финальный артефакт `tokipona_gru_v2.asm`;
+- основной чат-артефакт `tokipona_gru_v2.asm`;
+- автономная BOS-версия `tokipona_gru_v2_bos.asm`;
 - результат проверки — `gru_v2_engine_emulator.json`;
 - промпт-версия — `tokipona_gru_v2_prompt.asm` и `gru_v2_prompt_results.json`;
-- чат-версия — `tokipona_gru_v2_chat.asm` и `gru_v2_chat_results.json`.
+- чат-версия — `tokipona_gru_v2.asm` и `gru_v2_chat_results.json`;
+- онлайн-версия — `tokipona_gru_v2_online.asm`, `tokipona_gru_v2.arrows`, `results/online_compile.json`.
 
 Проверка на эмуляторе даёт `tenpo pini la, tenpo pini la,`.
