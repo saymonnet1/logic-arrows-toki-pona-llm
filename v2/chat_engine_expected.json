@@ -1,0 +1,242 @@
+{
+  "max_new": 24,
+  "width": 12,
+  "height": 4,
+  "cases": [
+    {
+      "prompt": "toki pona li",
+      "raw": [
+        116,
+        111,
+        107,
+        105,
+        32,
+        112,
+        111,
+        110,
+        97,
+        32,
+        108,
+        105,
+        10
+      ],
+      "prompt_ids": [
+        18,
+        35,
+        5
+      ],
+      "response_ids": [
+        20,
+        40,
+        8,
+        44,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14
+      ],
+      "response_text": "kama jo e ijo pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo",
+      "console_text": " tenpo pini\npi tenpo pin\ni pi tenpo"
+    },
+    {
+      "prompt": "mi wile",
+      "raw": [
+        109,
+        105,
+        32,
+        119,
+        105,
+        108,
+        101,
+        10
+      ],
+      "prompt_ids": [
+        23,
+        41
+      ],
+      "response_ids": [
+        8,
+        12,
+        21,
+        14,
+        12,
+        11,
+        16,
+        9,
+        3,
+        5,
+        20,
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "response_text": "e ni: tenpo ni la, jan <unk> li kama lon ma pi ma <unk>.",
+      "console_text": "unk> li kama\n lon ma pi m\na <unk>."
+    },
+    {
+      "prompt": "jan li",
+      "raw": [
+        106,
+        97,
+        110,
+        32,
+        108,
+        105,
+        10
+      ],
+      "prompt_ids": [
+        9,
+        5
+      ],
+      "response_ids": [
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "response_text": "lon ma pi ma <unk>.",
+      "console_text": "a <unk>.\nlon ma pi ma\n <unk>."
+    },
+    {
+      "prompt": "ma tomo",
+      "raw": [
+        109,
+        97,
+        32,
+        116,
+        111,
+        109,
+        111,
+        10
+      ],
+      "prompt_ids": [
+        10,
+        26
+      ],
+      "response_ids": [
+        3,
+        5,
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "response_text": "<unk> li lon ma pi ma <unk>.",
+      "console_text": "<unk> li lon\n ma pi ma <u\nnk>."
+    },
+    {
+      "prompt": "toki pona li pona",
+      "raw": [
+        116,
+        111,
+        107,
+        105,
+        32,
+        112,
+        111,
+        110,
+        97,
+        32,
+        108,
+        105,
+        32,
+        112,
+        111,
+        110,
+        97,
+        10
+      ],
+      "prompt_ids": [
+        18,
+        35,
+        5,
+        35
+      ],
+      "response_ids": [
+        7
+      ],
+      "response_text": ".",
+      "console_text": " ma pi ma <u\nnk>.\n."
+    },
+    {
+      "prompt": "mi wile",
+      "raw": [
+        77,
+        73,
+        32,
+        87,
+        73,
+        76,
+        69,
+        88,
+        8,
+        10
+      ],
+      "prompt_ids": [
+        23,
+        41
+      ],
+      "response_ids": [
+        11,
+        16,
+        9,
+        3,
+        5,
+        20,
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "response_text": "la, jan <unk> li kama lon ma pi ma <unk>.",
+      "console_text": "> li kama lo\nn ma pi ma <\nunk>."
+    },
+    {
+      "prompt": "mi xyz",
+      "raw": [
+        109,
+        105,
+        32,
+        120,
+        121,
+        122,
+        10
+      ],
+      "prompt_ids": [
+        23,
+        3
+      ],
+      "response_ids": [
+        3,
+        7
+      ],
+      "response_text": "<unk>.",
+      "console_text": "n ma pi ma <\nunk>.\n<unk>."
+    }
+  ]
+}
