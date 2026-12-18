@@ -1,0 +1,182 @@
+{
+  "max_new": 24,
+  "cases": [
+    {
+      "prompt": "",
+      "prompt_ids": [],
+      "expected_ids": [
+        14,
+        48,
+        11,
+        16,
+        14,
+        48,
+        11,
+        16,
+        14,
+        48,
+        11,
+        16,
+        14,
+        48,
+        11,
+        16,
+        14,
+        48,
+        11,
+        16,
+        14,
+        48,
+        11,
+        16
+      ],
+      "expected_text": "tenpo pini la, tenpo pini la, tenpo pini la, tenpo pini la, tenpo pini la, tenpo pini la,"
+    },
+    {
+      "prompt": "toki pona li",
+      "prompt_ids": [
+        18,
+        35,
+        5
+      ],
+      "expected_ids": [
+        20,
+        40,
+        8,
+        44,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14,
+        48,
+        6,
+        14
+      ],
+      "expected_text": "kama jo e ijo pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo"
+    },
+    {
+      "prompt": "mi wile",
+      "prompt_ids": [
+        23,
+        41
+      ],
+      "expected_ids": [
+        25,
+        8,
+        12,
+        21,
+        14,
+        12,
+        11,
+        16,
+        9,
+        3,
+        5,
+        20,
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "expected_text": "ala e ni: tenpo ni la, jan <unk> li kama lon ma pi ma <unk>."
+    },
+    {
+      "prompt": "jan li",
+      "prompt_ids": [
+        9,
+        5
+      ],
+      "expected_ids": [
+        20,
+        25,
+        7
+      ],
+      "expected_text": "kama ala."
+    },
+    {
+      "prompt": "ma tomo",
+      "prompt_ids": [
+        10,
+        26
+      ],
+      "expected_ids": [
+        3,
+        5,
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "expected_text": "<unk> li lon ma pi ma <unk>."
+    },
+    {
+      "prompt": "tenpo ni la",
+      "prompt_ids": [
+        14,
+        12,
+        11
+      ],
+      "expected_ids": [
+        16,
+        9,
+        3,
+        5,
+        20,
+        13,
+        10,
+        6,
+        10,
+        3,
+        7
+      ],
+      "expected_text": ", jan <unk> li kama lon ma pi ma <unk>."
+    },
+    {
+      "prompt": "toki pona li pona",
+      "prompt_ids": [
+        18,
+        35,
+        5,
+        35
+      ],
+      "expected_ids": [
+        25,
+        7
+      ],
+      "expected_text": "ala."
+    },
+    {
+      "prompt": "mi moku e telo",
+      "prompt_ids": [
+        23,
+        87,
+        8,
+        60
+      ],
+      "expected_ids": [
+        6,
+        9,
+        3,
+        7
+      ],
+      "expected_text": "pi jan <unk>."
+    }
+  ]
+}

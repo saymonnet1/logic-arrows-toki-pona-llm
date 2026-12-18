@@ -376,6 +376,33 @@ tenpo pini la, tenpo pini la,
 - банк 11 — печать слов;
 - банки 244–251 — словарь слов.
 
+
+## Проверка на промптах
+
+Добавлен вариант движка `tokipona_gru_v2_prompt.asm`:
+
+- промпт вводится как последовательность token id через порт `0x3E`;
+- байт `0xFF` завершает промпт;
+- после этого генерируется до 24 токенов;
+- слова выводятся в терминал 120×8.
+
+Проверены промпты:
+
+| Промпт | Продолжение |
+|---|---|
+| пустой | `tenpo pini la, tenpo pini la, ...` (повтор) |
+| `toki pona li` | `kama jo e ijo pi tenpo pini pi tenpo pini ...` (повтор) |
+| `mi wile` | `ala e ni: tenpo ni la, jan <unk> li kama lon ma pi ma <unk>.` |
+| `jan li` | `kama ala.` |
+| `ma tomo` | `<unk> li lon ma pi ma <unk>.` |
+| `tenpo ni la` | `, jan <unk> li kama lon ma pi ma <unk>.` |
+| `toki pona li pona` | `ala.` |
+| `mi moku e telo` | `pi jan <unk>.` |
+
+Жадная генерация детерминирована: повторный запуск `toki pona li` дал тот же
+текст. Модель не дообучается во время инференса; h обновляется только внутри
+одного запуска.
+
 ## Итог
 
 Этап переноса на Chubrik v2 завершён:
@@ -385,6 +412,7 @@ tenpo pini la, tenpo pini la,
 - многошаговый token engine;
 - вывод слов в терминал;
 - финальный артефакт `tokipona_gru_v2.asm`;
-- результат проверки — `gru_v2_engine_emulator.json`.
+- результат проверки — `gru_v2_engine_emulator.json`;
+- промпт-версия — `tokipona_gru_v2_prompt.asm` и `gru_v2_prompt_results.json`.
 
 Проверка на эмуляторе даёт `tenpo pini la, tenpo pini la,`.

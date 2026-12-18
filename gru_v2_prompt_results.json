@@ -1,0 +1,48 @@
+{
+  "engine": "tokipona_gru_v2_prompt.asm",
+  "max_new_tokens": 24,
+  "input_protocol": "token ids via port 0x3E; 0xFF terminates the prompt",
+  "cases": [
+    {
+      "prompt": "",
+      "text": "tenpo pini la, tenpo pini la, tenpo pini la, tenpo pini la, tenpo pini la, tenpo pini la,",
+      "chunks": 126
+    },
+    {
+      "prompt": "toki pona li",
+      "text": "kama jo e ijo pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo pini pi tenpo",
+      "chunks": 133
+    },
+    {
+      "prompt": "mi wile",
+      "text": "ala e ni: tenpo ni la, jan <unk> li kama lon ma pi ma <unk>.",
+      "chunks": 104
+    },
+    {
+      "prompt": "jan li",
+      "text": "kama ala.",
+      "chunks": 26
+    },
+    {
+      "prompt": "ma tomo",
+      "text": "<unk> li lon ma pi ma <unk>.",
+      "chunks": 52
+    },
+    {
+      "prompt": "tenpo ni la",
+      "text": ", jan <unk> li kama lon ma pi ma <unk>.",
+      "chunks": 70
+    },
+    {
+      "prompt": "toki pona li pona",
+      "text": "ala.",
+      "chunks": 25
+    },
+    {
+      "prompt": "mi moku e telo",
+      "text": "pi jan <unk>.",
+      "chunks": 36
+    }
+  ],
+  "repeat_ok": true
+}

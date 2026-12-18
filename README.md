@@ -228,6 +228,28 @@ CHUBRIK_EMU_BASE=/workspace/emulator \
 [`gru_v2_engine_emulator.json`](gru_v2_engine_emulator.json).
 План и ограничения: [`docs/v2_engine_plan.md`](docs/v2_engine_plan.md).
 
+### Проверка на промптах
+
+Есть отдельная версия [`tokipona_gru_v2_prompt.asm`](tokipona_gru_v2_prompt.asm):
+она читает token id промпта через порт `0x3E`, байт `0xFF` завершает промпт,
+после чего генерируется до 24 токенов. Проверка запускается так:
+
+```bash
+CHUBRIK_EMU_BASE=/workspace/emulator \
+  /workspace/emulator/.venv/bin/python v2/test_prompt_engine.py
+```
+
+Примеры на эмуляторе:
+
+- пустой промпт → повторяет `tenpo pini la,`;
+- `toki pona li` → зацикливается на `pi tenpo pini`;
+- `mi wile` → `ala e ni: tenpo ni la, jan <unk> li kama lon ma pi ma <unk>.`;
+- `jan li` → `kama ala.`;
+- `toki pona li pona` → `ala.`.
+
+Полные результаты: [`gru_v2_prompt_results.json`](gru_v2_prompt_results.json).
+
+
 
 ## Ограничения
 
