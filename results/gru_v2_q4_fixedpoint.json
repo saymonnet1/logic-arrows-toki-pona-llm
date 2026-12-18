@@ -1,0 +1,82 @@
+{
+  "vs": {
+    "kx": 2,
+    "kh": 3,
+    "kpre": 3,
+    "pre_clamp": 64
+  },
+  "valid_ppl_floatlogits": 15.502468769899881,
+  "sample_ids": [
+    14,
+    6,
+    22,
+    22,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27
+  ],
+  "prompt": "toki pona li",
+  "prompt_sample_ids": [
+    20,
+    40,
+    8,
+    44,
+    6,
+    14,
+    53,
+    22,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27
+  ],
+  "weight_exponents": {
+    "emb": [
+      -3,
+      -1
+    ],
+    "ih": [
+      -4,
+      -1
+    ],
+    "hh": [
+      -3,
+      -1
+    ]
+  },
+  "sample": "tenpo pi nanpa nanpa luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka luka",
+  "prompt_sample": "kama jo e ijo pi tenpo suno nanpa luka luka luka luka luka luka luka luka luka luka luka luka"
+}
