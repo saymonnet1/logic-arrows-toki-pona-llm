@@ -95,6 +95,14 @@ copy_byte:
   ldi a, 1
   st a, 0x3F
   jmp d
+
+; Прочитать байт: A=банк, B=адрес, C=банк возврата, D=адрес возврата.
+; Результат в A. C должен содержать банк возврата (обычно 1).
+read_byte_bank:
+  st a, 0x3F
+  ld a, b
+  st c, 0x3F
+  jmp d
 .bank 1
 main:
   ldi a, 5
