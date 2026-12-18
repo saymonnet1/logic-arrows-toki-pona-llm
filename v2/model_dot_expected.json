@@ -1,0 +1,10 @@
+{
+  "x": {
+    "expected": 38,
+    "asm": "model_dot_x.asm"
+  },
+  "h": {
+    "expected": -34,
+    "asm": "model_dot_h.asm"
+  }
+}

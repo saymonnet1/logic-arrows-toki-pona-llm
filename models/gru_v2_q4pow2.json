@@ -2,19 +2,21 @@
   "vocab_size": 128,
   "hidden_size": 16,
   "weight_format": "int4 sign-magnitude in a byte (bit3 sign, bits0..2 magnitude)",
-  "weight_scales": "per-row power of two: scale = 2^e",
+  "weight_scale": 0.25,
   "activation": {
     "x_scale": 0.25,
-    "h_scale": 0.125,
+    "h_scale": 0.25,
     "pre_scale": 0.125,
     "pre_clamp": 64,
-    "xq": "precomputed per token"
+    "gate_qmax": 4,
+    "xq": "same as embedding q4 weights"
   },
-  "shifts": {
-    "ih_x": "round_shift(dot, ih_x_shift[r])",
-    "hh_h": "round_shift(dot, hh_h_shift[r])",
-    "output_score": "dot << emb_out_shift[v] (common scale 2^6)",
-    "gate_update": "num = (8-zq)*nq + zq*hq; hnew = round_shift(num,3), clamp -7..7"
+  "arithmetic": {
+    "x_contribution": "round_shift(dot, 1)",
+    "h_contribution": "round_shift(dot, 1)",
+    "pre_n": "pa + round_shift(r * pb, 2)",
+    "gate_update": "num = (4-z)*n + z*h; h = round_shift(num,2), clamp -4..4",
+    "output_argmax": "raw dot(h, embedding_row)"
   },
   "shapes": {
     "emb_q": [
@@ -32,20 +34,6 @@
     "xq": [
       128,
       16
-    ]
-  },
-  "exponent_ranges": {
-    "emb": [
-      -3,
-      -1
-    ],
-    "ih": [
-      -4,
-      -1
-    ],
-    "hh": [
-      -3,
-      -1
     ]
   },
   "vocab": [
