@@ -175,6 +175,13 @@ copy_ret10:
   ldi d, 2
   jmp enter_dot
 after_dot10:
+  ld a, vidx10
+  test a
+  jz notbest10
+  ldi d, 1
+  cmp a, d
+  jz notbest10
+
   ld a, besthi10
   cmp c, a
   jz lowcmp10
