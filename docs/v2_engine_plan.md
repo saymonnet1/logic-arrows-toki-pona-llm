@@ -384,7 +384,7 @@ tenpo pini la, tenpo pini la,
 - output head и argmax;
 - многошаговый token engine;
 - вывод слов в терминал;
-- финальный артефакт `v2/tokipona_gru_v2.asm`;
-- результат проверки — `results/gru_v2_engine_emulator.json`.
+- финальный артефакт `tokipona_gru_v2.asm`;
+- результат проверки — `gru_v2_engine_emulator.json`.
 
 Проверка на эмуляторе даёт `tenpo pini la, tenpo pini la,`.

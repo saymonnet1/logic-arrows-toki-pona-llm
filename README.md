@@ -216,7 +216,7 @@ n-вентилем с `r*b_n`, helper обновления h с чтением �
 token engine и выводом слов в терминал на эмуляторе (общая память: 128 из 128
 байт). Генерация даёт текст `tenpo pini la, tenpo pini la,`.
 
-Финальный артефакт: [`v2/tokipona_gru_v2.asm`](v2/tokipona_gru_v2.asm).
+Финальный артефакт: [`tokipona_gru_v2.asm`](tokipona_gru_v2.asm).
 Проверка запускается так:
 
 ```bash
@@ -225,7 +225,7 @@ CHUBRIK_EMU_BASE=/workspace/emulator \
 ```
 
 Результат проверки сохранён в
-[`results/gru_v2_engine_emulator.json`](results/gru_v2_engine_emulator.json).
+[`gru_v2_engine_emulator.json`](gru_v2_engine_emulator.json).
 План и ограничения: [`docs/v2_engine_plan.md`](docs/v2_engine_plan.md).
 
 
