@@ -1,0 +1,5 @@
+{
+  "case": "tanh_-100",
+  "pre": -100,
+  "expected": -4
+}
