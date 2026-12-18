@@ -13,6 +13,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 from gen_dot_test import COMMON, build_table, db_lines  # noqa: E402
+from gen_lut_helper_test import HELPER  # noqa: E402
 from fixedpoint_q4 import load_q4_params, round_shift_np  # noqa: E402
 
 TOKEN = 1       # <bos>
@@ -29,6 +30,8 @@ main:
   st a, srcbank
   ldi a, zval
   st a, dst
+  ldi a, lookup_sig
+  st a, target
 
 gate_loop:
   clr a
@@ -62,18 +65,21 @@ after_dot:
   sar c
   rcr b
 
-  ldi a, 0x80
-  add b, a
-  ld a, srcbank
-  ldi c, 1
-  ldi d, lut_ret
-  jmp read_byte_bank
-lut_ret:
-  ld b, dst
-  st a, b
+  mov d, c
+  mov c, b
+  ldi a, 6
+  ld b, target
+  jmp call_bank
+bank1_ret:
   ld a, dst
+  st b, a
   inc a
   st a, dst
+
+  ld a, target
+  ldi b, 0x10
+  add a, b
+  st a, target
 
   ld a, srcbank
   inc a
@@ -108,6 +114,7 @@ srcbank db 0
 dst db 0
 zval db 0
 nval db 0
+target db 0
 '''.strip()
 
 
@@ -155,6 +162,7 @@ def main():
         db_lines(bank4, prefix="gate_step_bank4"),
         ".bank 5",
         db_lines(bank5, prefix="gate_step_bank5"),
+        HELPER,
         "",
     ])
     out = os.path.join(HERE, "gate_step_test.asm")

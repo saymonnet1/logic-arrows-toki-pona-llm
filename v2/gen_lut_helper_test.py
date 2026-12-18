@@ -22,6 +22,12 @@ lookup_sig:
   ldi a, 4
   st a, lutbank
   jmp lookup_common
+  nop
+  nop
+  nop
+  nop
+  nop
+  nop
 lookup_tanh:
   clr a
   st a, sigflag

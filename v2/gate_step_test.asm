@@ -116,6 +116,8 @@ main:
   st a, srcbank
   ldi a, zval
   st a, dst
+  ldi a, lookup_sig
+  st a, target
 
 gate_loop:
   clr a
@@ -149,18 +151,21 @@ after_dot:
   sar c
   rcr b
 
-  ldi a, 0x80
-  add b, a
-  ld a, srcbank
-  ldi c, 1
-  ldi d, lut_ret
-  jmp read_byte_bank
-lut_ret:
-  ld b, dst
-  st a, b
+  mov d, c
+  mov c, b
+  ldi a, 6
+  ld b, target
+  jmp call_bank
+bank1_ret:
   ld a, dst
+  st b, a
   inc a
   st a, dst
+
+  ld a, target
+  ldi b, 0x10
+  add a, b
+  st a, target
 
   ld a, srcbank
   inc a
@@ -195,6 +200,7 @@ srcbank db 0
 dst db 0
 zval db 0
 nval db 0
+target db 0
 .bank 2
   gate_step_bank2_0 db 0,0,0,0,0,0,0,0,0,1,2,3,4,5,6,7,0,2,4,6,8,10,12,14,0,3,6,9,12,15,18,21
   gate_step_bank2_1 db 0,4,8,12,16,20,24,28,0,5,10,15,20,25,30,35,0,6,12,18,24,30,36,42,0,7,14,21,28,35,42,49
@@ -216,3 +222,78 @@ nval db 0
   gate_step_bank5_1 db 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
   gate_step_bank5_2 db 4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
   gate_step_bank5_3 db 1,0,0,11,9,0,1,1,0,9,10,1,0,0,10,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.bank 6
+lookup_sig:
+  ldi a, 1
+  st a, sigflag
+  ldi a, 4
+  st a, lutbank
+  jmp lookup_common
+  nop
+  nop
+  nop
+  nop
+  nop
+  nop
+lookup_tanh:
+  clr a
+  st a, sigflag
+  ldi a, 5
+  st a, lutbank
+  jmp lookup_common
+lookup_common:
+  st d, pre_high_s
+  test d
+  js nh_neg
+  test d
+  jnz nh_pos_clamp
+  ldi a, 65
+  cmp c, a
+  jc nh_lookup
+nh_pos_clamp:
+  ldi c, 64
+  jmp nh_lookup
+nh_neg:
+  ldi a, 0xFF
+  cmp d, a
+  jnz nh_neg_clamp
+  ldi a, 0xC0
+  cmp c, a
+  jc nh_neg_clamp
+  neg c
+  jmp nh_lookup
+nh_neg_clamp:
+  ldi c, 64
+nh_lookup:
+  mov b, c
+  ldi a, 0x80
+  add b, a
+  ld a, lutbank
+  ldi c, 6
+  ldi d, nh_read_ret
+  jmp read_byte_bank
+nh_read_ret:
+  ld b, pre_high_s
+  test b
+  jns nh_pos_result
+  ld b, sigflag
+  test b
+  jz nh_tanh
+  ldi b, 4
+  sub b, a
+  jmp nh_final
+nh_tanh:
+  neg a
+  mov b, a
+  jmp nh_final
+nh_pos_result:
+  mov b, a
+nh_final:
+  ldi a, 1
+  ldi c, 1
+  ldi d, bank1_ret
+  jmp read_byte_bank
+
+pre_high_s db 0
+lutbank db 0
+sigflag db 0
