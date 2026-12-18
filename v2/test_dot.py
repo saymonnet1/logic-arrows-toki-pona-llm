@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Проверить v2 dot-product микроядро на эмуляторе."""
+"""Проверить v2 dot-product микроядро для x- и h-активаций."""
 
 import json
 import os
@@ -14,8 +14,8 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 import headless_test  # noqa: E402
 
 
-def main():
-    subprocess.run([sys.executable, os.path.join(HERE, "gen_dot_test.py")], check=True)
+def run_base(base):
+    subprocess.run([sys.executable, os.path.join(HERE, "gen_dot_test.py"), base], check=True)
     with open(os.path.join(HERE, "dot_test_expected.json"), encoding="utf-8") as f:
         expected = json.load(f)["expected"]
     emu = headless_test.HarnessEmulator(version=1)
@@ -32,10 +32,14 @@ def main():
     result = emu.indicator_b1 + emu.indicator_b2 * 256
     if result >= 32768:
         result -= 65536
-    assert result == expected, (result, expected, steps)
-    console = headless_test.console_text(emu)
-    assert "." in console, repr(console)
-    print(f"v2 dot test: OK (result={result}, steps={steps})")
+    assert result == expected, (base, result, expected, steps)
+    assert "." in headless_test.console_text(emu)
+    print(f"v2 dot test [{base}]: OK (result={result}, steps={steps})")
+
+
+def main():
+    for base in ("x", "h"):
+        run_base(base)
 
 
 if __name__ == "__main__":
