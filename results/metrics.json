@@ -1,0 +1,235 @@
+{
+  "models": {
+    "transformer": {
+      "params": 25408,
+      "config": {
+        "d_model": 32,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 64,
+        "max_seq_len": 16,
+        "dropout": 0.1,
+        "vocab_size": 256
+      },
+      "float_loss": 2.534778000199428,
+      "float_ppl": 12.613630313775229,
+      "best_epoch": 15,
+      "weight_memory": {
+        "8": {
+          "quantized_params": 25088,
+          "other_params": 320,
+          "weight_bytes": 25088,
+          "scale_bytes": 1440,
+          "other_bytes": 640,
+          "total_bytes": 27168
+        },
+        "4": {
+          "quantized_params": 25088,
+          "other_params": 320,
+          "weight_bytes": 12544,
+          "scale_bytes": 1440,
+          "other_bytes": 640,
+          "total_bytes": 14624
+        },
+        "2": {
+          "quantized_params": 25088,
+          "other_params": 320,
+          "weight_bytes": 6272,
+          "scale_bytes": 1440,
+          "other_bytes": 640,
+          "total_bytes": 8352
+        },
+        "1": {
+          "quantized_params": 25088,
+          "other_params": 320,
+          "weight_bytes": 3136,
+          "scale_bytes": 1440,
+          "other_bytes": 640,
+          "total_bytes": 5216
+        }
+      },
+      "quantized": {
+        "8": {
+          "loss": 2.534654656260288,
+          "ppl": 12.612074594871697
+        },
+        "4": {
+          "loss": 2.560574610384009,
+          "ppl": 12.943252506462608
+        },
+        "2": {
+          "loss": 5.095169967577175,
+          "ppl": 163.23158634397367
+        },
+        "1": {
+          "loss": 3.9711617628990927,
+          "ppl": 53.04612207210847
+        }
+      },
+      "activation_memory": {
+        "kv_cache_bytes": 2048,
+        "working_bytes": 736,
+        "total_bytes": 2784
+      },
+      "macs": {
+        "per_layer": 9216,
+        "layers": 2,
+        "head": 8192,
+        "total": 26624
+      },
+      "samples": [
+        {
+          "seed": 0,
+          "prompt": "",
+          "text": "jan <unk> <unk> li tawa ma ni!"
+        },
+        {
+          "seed": 1,
+          "prompt": "",
+          "text": "tenpo mute la, ma tomo <unk> li lon poka lawa pi ma tomo pi ma mewika pi ma epanja lon ma <unk>."
+        },
+        {
+          "seed": 2,
+          "prompt": "",
+          "text": "ma tomo lili pi ma tomo ni li kama lon poka pi ma pasila."
+        },
+        {
+          "seed": 3,
+          "prompt": "",
+          "text": "lipu pi jan <unk> li ken toki e ni: mi lukin e ona."
+        },
+        {
+          "seed": 4,
+          "prompt": "",
+          "text": "lon lawa la ni li lon poka pi nasin sewi ala."
+        },
+        {
+          "seed": 123,
+          "prompt": "mi wile",
+          "text": "lukin ala pali e sona ni: mi wile e ni: jan musi nanpa tu li pilin ike anu seme?"
+        },
+        {
+          "seed": 123,
+          "prompt": "toki pona li",
+          "text": "lon ala."
+        }
+      ],
+      "sample_4bit": "pilin sina li lon e ona."
+    },
+    "gru": {
+      "params": 26112,
+      "config": {
+        "emb_dim": 48,
+        "hidden_size": 48,
+        "num_layers": 1,
+        "dropout": 0.1,
+        "tie_weights": true,
+        "max_seq_len": 16,
+        "vocab_size": 256
+      },
+      "float_loss": 2.5489476084902374,
+      "float_ppl": 12.793632785002584,
+      "best_epoch": 15,
+      "weight_memory": {
+        "8": {
+          "quantized_params": 26112,
+          "other_params": 0,
+          "weight_bytes": 26112,
+          "scale_bytes": 1088,
+          "other_bytes": 0,
+          "total_bytes": 27200
+        },
+        "4": {
+          "quantized_params": 26112,
+          "other_params": 0,
+          "weight_bytes": 13056,
+          "scale_bytes": 1088,
+          "other_bytes": 0,
+          "total_bytes": 14144
+        },
+        "2": {
+          "quantized_params": 26112,
+          "other_params": 0,
+          "weight_bytes": 6528,
+          "scale_bytes": 1088,
+          "other_bytes": 0,
+          "total_bytes": 7616
+        },
+        "1": {
+          "quantized_params": 26112,
+          "other_params": 0,
+          "weight_bytes": 3264,
+          "scale_bytes": 1088,
+          "other_bytes": 0,
+          "total_bytes": 4352
+        }
+      },
+      "quantized": {
+        "8": {
+          "loss": 2.54908008173567,
+          "ppl": 12.7953277113222
+        },
+        "4": {
+          "loss": 2.5913894912991764,
+          "ppl": 13.348306078622572
+        },
+        "2": {
+          "loss": 4.54361969933904,
+          "ppl": 94.03054716686859
+        },
+        "1": {
+          "loss": 3.94151833409042,
+          "ppl": 51.49673121440944
+        }
+      },
+      "activation_memory": {
+        "kv_cache_bytes": 0,
+        "working_bytes": 752,
+        "total_bytes": 752
+      },
+      "macs": {
+        "gru": 13824,
+        "head": 12288,
+        "total": 26112
+      },
+      "samples": [
+        {
+          "seed": 0,
+          "prompt": "",
+          "text": "jan <unk> <unk> li tawa ma ni!"
+        },
+        {
+          "seed": 1,
+          "prompt": "",
+          "text": "tenpo mute la, ma <unk> li ma tomo pi ma <unk>."
+        },
+        {
+          "seed": 2,
+          "prompt": "",
+          "text": "ma ni li ma pi ma tomo <unk> lon ma tomo <unk> lon ma kanse."
+        },
+        {
+          "seed": 3,
+          "prompt": "",
+          "text": "lipu sitelen li kama pali e toki ni tan toki mi."
+        },
+        {
+          "seed": 4,
+          "prompt": "",
+          "text": "lon nasin ante ni li lon poka pi kiwen tawa pi nimi pi nimi pi ko leko ante pi kiwen lili pi kiwen ala."
+        },
+        {
+          "seed": 123,
+          "prompt": "mi wile",
+          "text": "sona e ijo pi sona pona."
+        },
+        {
+          "seed": 123,
+          "prompt": "toki pona li",
+          "text": "lon nimi pi sitelen sona pi kalama musi."
+        }
+      ],
+      "sample_4bit": "pilin ike li sitelen e ona."
+    }
+  }
+}

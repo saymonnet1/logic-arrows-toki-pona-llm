@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+pip-torch.log
+data/*.parquet
+data/processed/
+results/*.log
