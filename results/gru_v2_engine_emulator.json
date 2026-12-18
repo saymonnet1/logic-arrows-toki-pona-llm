@@ -1,0 +1,13 @@
+{
+  "model": "gru_v2_qat4",
+  "engine": "Chubrik v2 integer/fixed-point GRU",
+  "artifact": "v2/tokipona_gru_v2.asm",
+  "max_new_tokens": 8,
+  "tokens": [14, 48, 11, 16, 14, 48, 11, 16],
+  "text": "tenpo pini la, tenpo pini la,",
+  "emulator": {
+    "chunks": 42,
+    "instructions_per_chunk": 50000,
+    "terminal": "40x8"
+  }
+}
