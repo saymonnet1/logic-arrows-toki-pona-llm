@@ -1,4 +1,6 @@
-; multi-step token engine
+.set_terminal_w 40
+.set_terminal_h 8
+; multi-step token engine with word output
 ; Вход: A=база активаций + 0x10 (0xD0=x, 0xE0=h), C=адрес возврата,
 ; D=scratch-банк (2). Банк возврата — переменная ret_bank.
 ; Результат после возврата: B=acc_lo, C=acc_hi (signed 16 bit).
@@ -115,13 +117,44 @@ return_bank:
 ret_bank db 1
 .bank 1
 main:
-  ldi a, 4
+  ldi a, 5
   st a, 0x3E
   ldi a, 8
   ldi b, bank8_main
   ldi c, 0
   ldi d, 0
   jmp call_bank
+.bank 3
+load_x3:
+  mov a, c
+  ldi b, 116
+  add a, b
+  st a, emb3
+  clr a
+  st a, idx3
+  ldi a, 3
+  st a, ret_bank
+copy3:
+  ld a, idx3
+  ldi b, 0xE0
+  add b, a
+  ldi c, 0xC0
+  add c, a
+  ld a, emb3
+  ldi d, copy_ret3
+  jmp copy_byte
+copy_ret3:
+  ld a, idx3
+  inc a
+  st a, idx3
+  ldi b, 16
+  cmp a, b
+  jnz copy3
+  ldi a, 8
+  ldi d, xload_ret8
+  jmp return_bank
+emb3 db 0
+idx3 db 0
 .bank 8
 bank8_main:
   ldi a, 1
@@ -130,33 +163,16 @@ bank8_main:
   st a, pos8
   ldi a, 8
   st a, rem8
+  ldi a, 1
+  st a, first8
 
 tok_loop8:
-  ld a, token8
-  ldi b, 116
-  add a, b
-  st a, emb8
-  clr a
-  st a, idx8
-  ldi a, 8
-  st a, ret_bank
-copyx8:
-  ld a, idx8
-  ldi b, 0xE0
-  add b, a
-  ldi c, 0xC0
-  add c, a
-  ld a, emb8
-  ldi d, copyx_ret8
-  jmp copy_byte
-copyx_ret8:
-  ld a, idx8
-  inc a
-  st a, idx8
-  ldi b, 16
-  cmp a, b
-  jnz copyx8
-
+  ld c, token8
+  ldi d, 0
+  ldi a, 3
+  ldi b, load_x3
+  jmp call_bank
+xload_ret8:
   ldi a, 7
   ldi b, bank7_main
   ldi c, 0
@@ -185,6 +201,14 @@ copytok_ret8:
   cmp a, b
   jz done8
 
+  ld c, tok8
+  ld d, first8
+  ldi a, 11
+  ldi b, print_word
+  jmp call_bank
+print_ret8:
+  clr a
+  st a, first8
   ld a, tok8
   st a, token8
   ld a, pos8
@@ -207,9 +231,82 @@ spin8:
 token8 db 1
 pos8 db 0
 rem8 db 8
-emb8 db 0
-idx8 db 0
+first8 db 1
 tok8 db 0
+.bank 11
+print_word:
+  st c, token11
+  st d, first11
+
+  mov a, c
+  shr a
+  shr a
+  shr a
+  shr a
+  ldi b, 244
+  add a, b
+  st a, wbank11
+
+  ld a, token11
+  ldi b, 0x0F
+  and a, b
+  shl a
+  shl a
+  shl a
+  ldi b, 0x80
+  add a, b
+  st a, waddr11
+
+  ld a, wbank11
+  ld b, waddr11
+  ldi c, 11
+  ldi d, first_ret11
+  jmp read_byte_bank
+first_ret11:
+  test a
+  jz done11
+  js punct11
+
+  ld b, first11
+  test b
+  jnz nospace11
+  ldi b, 0x20
+  st b, 0x3C
+nospace11:
+  st a, 0x3C
+  jmp rest11
+
+punct11:
+  ldi b, 0x7F
+  and a, b
+  st a, 0x3C
+  jmp rest11
+
+rest11:
+  ld a, waddr11
+  inc a
+  st a, waddr11
+rest_loop11:
+  ld a, wbank11
+  ld b, waddr11
+  ldi c, 11
+  ldi d, rest_ret11
+  jmp read_byte_bank
+rest_ret11:
+  test a
+  jz done11
+  st a, 0x3C
+  jmp rest11
+
+done11:
+  ldi a, 8
+  ldi d, print_ret8
+  jmp return_bank
+
+token11 db 0
+first11 db 0
+wbank11 db 0
+waddr11 db 0
 .bank 7
 bank7_main:
   clr a
@@ -2000,3 +2097,43 @@ besttok10 db 0
   token_engine_emb127_1 db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
   token_engine_emb127_2 db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
   token_engine_emb127_3 db 10,2,11,2,11,1,2,0,1,2,0,1,1,9,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.bank 244
+  token_engine_words244_0 db 60,112,97,100,62,0,0,0,60,98,111,115,62,0,0,0,60,101,111,115,62,0,0,0,60,117,110,107,62,0,0,0
+  token_engine_words244_1 db 60,110,117,109,62,0,0,0,108,105,0,0,0,0,0,0,112,105,0,0,0,0,0,0,174,0,0,0,0,0,0,0
+  token_engine_words244_2 db 101,0,0,0,0,0,0,0,106,97,110,0,0,0,0,0,109,97,0,0,0,0,0,0,108,97,0,0,0,0,0,0
+  token_engine_words244_3 db 110,105,0,0,0,0,0,0,108,111,110,0,0,0,0,0,116,101,110,112,111,0,0,0,109,117,116,101,0,0,0,0
+.bank 245
+  token_engine_words245_0 db 172,0,0,0,0,0,0,0,111,110,97,0,0,0,0,0,116,111,107,105,0,0,0,0,116,97,119,97,0,0,0,0
+  token_engine_words245_1 db 107,97,109,97,0,0,0,0,186,0,0,0,0,0,0,0,110,97,110,112,97,0,0,0,109,105,0,0,0,0,0,0
+  token_engine_words245_2 db 110,97,115,105,110,0,0,0,97,108,97,0,0,0,0,0,116,111,109,111,0,0,0,0,108,117,107,97,0,0,0,0
+  token_engine_words245_3 db 115,117,108,105,0,0,0,0,107,101,110,0,0,0,0,0,108,97,119,97,0,0,0,0,108,105,108,105,0,0,0,0
+.bank 246
+  token_engine_words246_0 db 119,97,110,0,0,0,0,0,115,111,110,97,0,0,0,0,116,117,0,0,0,0,0,0,112,111,110,97,0,0,0,0
+  token_engine_words246_1 db 110,105,109,105,0,0,0,0,116,97,110,0,0,0,0,0,107,117,108,117,112,117,0,0,97,110,116,101,0,0,0,0
+  token_engine_words246_2 db 106,111,0,0,0,0,0,0,119,105,108,101,0,0,0,0,115,105,116,101,108,101,110,0,97,108,101,0,0,0,0,0
+  token_engine_words246_3 db 105,106,111,0,0,0,0,0,116,97,115,111,0,0,0,0,112,97,108,105,0,0,0,0,115,105,110,97,0,0,0,0
+.bank 247
+  token_engine_words247_0 db 112,105,110,105,0,0,0,0,109,117,115,105,0,0,0,0,115,105,107,101,0,0,0,0,105,108,111,0,0,0,0,0
+  token_engine_words247_1 db 115,101,119,105,0,0,0,0,115,117,110,111,0,0,0,0,107,101,112,101,107,101,110,0,111,0,0,0,0,0,0,0
+  token_engine_words247_2 db 112,97,110,97,0,0,0,0,112,111,107,97,0,0,0,0,112,105,108,105,110,0,0,0,101,110,0,0,0,0,0,0
+  token_engine_words247_3 db 116,101,108,111,0,0,0,0,119,97,119,97,0,0,0,0,105,107,101,0,0,0,0,0,97,0,0,0,0,0,0,0
+.bank 248
+  token_engine_words248_0 db 115,97,109,97,0,0,0,0,115,105,110,0,0,0,0,0,108,105,112,117,0,0,0,0,108,117,107,105,110,0,0,0
+  token_engine_words248_1 db 117,116,97,108,97,0,0,0,119,101,107,97,0,0,0,0,107,97,108,97,109,97,0,0,161,0,0,0,0,0,0,0
+  token_engine_words248_2 db 97,119,101,110,0,0,0,0,115,111,119,101,108,105,0,0,107,111,110,0,0,0,0,0,107,105,119,101,110,0,0,0
+  token_engine_words248_3 db 97,110,117,0,0,0,0,0,107,105,110,0,0,0,0,0,109,97,110,105,0,0,0,0,191,0,0,0,0,0,0,0
+.bank 249
+  token_engine_words249_0 db 109,117,110,0,0,0,0,0,108,105,110,106,97,0,0,0,109,111,108,105,0,0,0,0,105,110,115,97,0,0,0,0
+  token_engine_words249_1 db 115,101,109,101,0,0,0,0,112,97,107,97,108,97,0,0,107,97,115,105,0,0,0,0,109,111,107,117,0,0,0,0
+  token_engine_words249_2 db 111,112,101,110,0,0,0,0,110,97,115,97,0,0,0,0,115,105,106,101,108,111,0,0,97,110,112,97,0,0,0,0
+  token_engine_words249_3 db 109,97,109,97,0,0,0,0,115,101,108,105,0,0,0,0,105,110,108,105,0,0,0,0,108,101,110,0,0,0,0,0
+.bank 250
+  token_engine_words250_0 db 109,101,108,105,0,0,0,0,112,111,107,105,0,0,0,0,110,101,110,97,0,0,0,0,97,108,97,115,97,0,0,0
+  token_engine_words250_1 db 107,111,0,0,0,0,0,0,112,105,109,101,106,97,0,0,107,105,112,105,115,105,0,0,119,97,115,111,0,0,0,0
+  token_engine_words250_2 db 111,108,105,110,0,0,0,0,115,101,108,111,0,0,0,0,115,105,110,112,105,110,0,0,112,97,108,105,115,97,0,0
+  token_engine_words250_3 db 101,115,117,110,0,0,0,0,107,117,108,101,0,0,0,0,115,111,110,107,111,0,0,0,110,111,107,97,0,0,0,0
+.bank 251
+  token_engine_words251_0 db 108,97,112,101,0,0,0,0,115,117,112,97,0,0,0,0,107,117,116,101,0,0,0,0,108,101,116,101,0,0,0,0
+  token_engine_words251_1 db 115,117,119,105,0,0,0,0,117,116,97,0,0,0,0,0,109,105,106,101,0,0,0,0,109,111,110,115,117,116,97,0
+  token_engine_words251_2 db 119,97,108,111,0,0,0,0,97,107,101,115,105,0,0,0,106,97,107,105,0,0,0,0,108,111,115,105,0,0,0,0
+  token_engine_words251_3 db 109,101,119,105,107,97,0,0,110,105,106,111,110,0,0,0,112,105,112,105,0,0,0,0,108,111,106,101,0,0,0,0

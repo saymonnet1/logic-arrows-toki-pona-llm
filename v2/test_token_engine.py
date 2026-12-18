@@ -42,7 +42,10 @@ def main():
     assert actual[:n] == expected, (actual[:n], expected, chunks)
     if n < max_new:
         assert actual[n] == 2, (actual, expected, chunks)
-    print(f"v2 token-engine test: OK (tokens={actual[:n]}, chunks={chunks})")
+    text = headless_test.console_text(emu).strip()
+    assert text == data["text"], (text, data["text"], chunks)
+    assert emu.console_w == 40 and emu.console_h == 8, (emu.console_w, emu.console_h)
+    print(f"v2 token-engine test: OK (tokens={actual[:n]}, text={text!r}, chunks={chunks})")
 
 
 if __name__ == "__main__":
