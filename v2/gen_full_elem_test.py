@@ -60,11 +60,11 @@ full_elem:
   st a, step9
 
   ld a, elem9
-  ldi b, 100
+  ldi b, 20
   add a, b
   mov c, a
   ld a, elem9
-  ldi d, 132
+  ldi d, 68
   add a, d
   mov d, a
   ldi a, 12
@@ -79,11 +79,11 @@ gate9_ret:
   st a, step9
 
   ld a, elem9
-  ldi b, 20
+  ldi b, 36
   add a, b
   mov c, a
   ld a, elem9
-  ldi d, 116
+  ldi d, 84
   add a, d
   mov d, a
   ldi a, 12
@@ -152,12 +152,12 @@ def main():
     bank4 = list(params["sig_lut"][64:]) + [0] * (128 - len(params["sig_lut"][64:]))
     bank5 = list(params["tanh_lut"][64:]) + [0] * (128 - len(params["tanh_lut"][64:]))
     rows = {
-        20: z["ih_q_sm"][16 + ELEM],
-        36: z["ih_q_sm"][32 + ELEM],
-        84: z["hh_q_sm"][32 + ELEM],
-        100: z["ih_q_sm"][0 + ELEM],
-        116: z["hh_q_sm"][16 + ELEM],
-        132: z["hh_q_sm"][0 + ELEM],
+        20: z["ih_q_sm"][0 + ELEM],
+        36: z["ih_q_sm"][16 + ELEM],
+        52: z["ih_q_sm"][32 + ELEM],
+        68: z["hh_q_sm"][0 + ELEM],
+        84: z["hh_q_sm"][16 + ELEM],
+        100: z["hh_q_sm"][32 + ELEM],
     }
     lines = [
         "; full GRU step for one element",

@@ -18,8 +18,8 @@ from fixedpoint_q4 import Q4FixedPointGRU, load_q4_params, round_shift_np  # noq
 
 TOKEN = 18  # toki
 ELEM = 0
-IH_BANK = 36
-HH_BANK = 84
+IH_BANK = 52
+HH_BANK = 100
 
 BANK1 = r'''
 .bank 1
@@ -55,11 +55,11 @@ gate_n:
   st d, r16
 
   mov a, c
-  ldi b, 36
+  ldi b, 52
   add a, b
   st a, ih16
   mov a, c
-  ldi b, 84
+  ldi b, 100
   add a, b
   st a, hh16
 

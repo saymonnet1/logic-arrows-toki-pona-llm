@@ -139,12 +139,12 @@ def main():
     ]
     for i in range(16):
         mapping = {
-            100 + i: z["ih_q_sm"][i],          # W_ih r
-            116 + i: z["hh_q_sm"][16 + i],     # W_hh z
-            132 + i: z["hh_q_sm"][i],          # W_hh r
-            20 + i: z["ih_q_sm"][16 + i],      # W_ih z
-            36 + i: z["ih_q_sm"][32 + i],      # W_ih n
-            84 + i: z["hh_q_sm"][32 + i],      # W_hh n
+            20 + i: z["ih_q_sm"][i],           # W_ih r
+            36 + i: z["ih_q_sm"][16 + i],      # W_ih z
+            52 + i: z["ih_q_sm"][32 + i],      # W_ih n
+            68 + i: z["hh_q_sm"][i],           # W_hh r
+            84 + i: z["hh_q_sm"][16 + i],      # W_hh z
+            100 + i: z["hh_q_sm"][32 + i],     # W_hh n
         }
         for bank, row in mapping.items():
             data = [0] * 96 + list(row) + [0] * 16
