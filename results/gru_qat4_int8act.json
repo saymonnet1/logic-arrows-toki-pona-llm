@@ -1,0 +1,8 @@
+{
+  "val_loss": 2.5702335363848667,
+  "val_ppl": 13.068876142667623,
+  "act_bits": 8,
+  "x_scale": 0.016298189759254456,
+  "h_scale": 0.007874015748031496,
+  "sample": "sina ken kama sona e ona."
+}

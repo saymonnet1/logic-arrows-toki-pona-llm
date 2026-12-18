@@ -1,0 +1,20 @@
+{
+  "evaluated_windows": 3085,
+  "val_loss": 2.5730648040771484,
+  "val_ppl": 13.105930059491326,
+  "samples": [
+    {
+      "prompt": "",
+      "text": "jan <unk> li toki e ni: jan li ken ala toki e ni: jan li ken ala toki e ni: jan li ken ala toki e ni: jan"
+    },
+    {
+      "prompt": "mi wile",
+      "text": "e ni: jan li ken ala toki e ni: jan li ken ala toki e ni: jan li ken ala toki e ni: jan li ken ala toki"
+    }
+  ],
+  "activation_scales": {
+    "x": 0.015625,
+    "h": 0.0078125,
+    "pre": 0.125
+  }
+}

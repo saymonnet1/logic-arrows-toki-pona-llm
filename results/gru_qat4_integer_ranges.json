@@ -1,0 +1,7 @@
+{
+  "evaluated_windows": 3085,
+  "max_abs_W_ih_times_x": 3554,
+  "max_abs_W_hh_times_h": 16591,
+  "max_abs_output_times_embedding": 12928,
+  "int16_limit": 32767
+}

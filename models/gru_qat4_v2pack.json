@@ -1,0 +1,35 @@
+{
+  "vocab_size": 256,
+  "hidden_size": 48,
+  "weight_format": "int4 signed, two per byte, low nibble first",
+  "scale_format": "uint16 Q16 (scale = scale_q / 65536)",
+  "activation_format": "int8; x_scale=1/64, h_scale=1/128",
+  "preactivation_format": "S_pre=1/8; sigmoid/tanh LUT, clamp +-64",
+  "sizes": {
+    "emb": {
+      "shape": [
+        256,
+        48
+      ],
+      "packed_bytes": 6144,
+      "scale_bytes": 512
+    },
+    "ih": {
+      "shape": [
+        144,
+        48
+      ],
+      "packed_bytes": 3456,
+      "scale_bytes": 288
+    },
+    "hh": {
+      "shape": [
+        144,
+        48
+      ],
+      "packed_bytes": 3456,
+      "scale_bytes": 288
+    }
+  },
+  "npz": "gru_qat4_v2pack.npz"
+}

@@ -1,0 +1,8 @@
+{
+  "val_loss": 2.5940802637529914,
+  "val_ppl": 13.384271698874127,
+  "act_bits": 4,
+  "x_scale": 0.2956957221031189,
+  "h_scale": 0.14285714285714285,
+  "sample": "sina pini e sitelen tawa ona."
+}
