@@ -1,6 +1,6 @@
 ; dot-product microkernel test
-; Вход: A=база активаций (0xC0=x, 0xD0=h), C=адрес возврата,
-; D=scratch-банк (2). Возврат всегда в банк 1.
+; Вход: A=база активаций + 0x10 (0xD0=x, 0xE0=h), C=адрес возврата,
+; D=scratch-банк (2). Банк возврата — переменная dot_retbank.
 ; Результат после возврата: B=acc_lo, C=acc_hi (signed 16 bit).
 jmp main
 
@@ -14,9 +14,9 @@ dot:
   clr a
   st a, acc_lo_s
   st a, acc_hi_s
-  clr d
+  ldi d, 0xF0
 dot_loop:
-  ldi c, 0xE0
+  ldi c, 0xF0
   add c, d
   ld a, c
   ldi b, 0x08
@@ -46,11 +46,11 @@ dot_loop:
   mov a, c
   shl a
   shl a
-  shl a
 
   jmp dot_after_ports
 port_pad db 0,0,0,0,0,0
 dot_after_ports:
+  shl a
   or a, b
 
   ldi b, 0x80
@@ -72,11 +72,9 @@ dot_nz:
   st c, acc_hi_s
 
   inc d
-  ldi a, 16
-  cmp d, a
   jnz dot_loop
 
-  ldi a, 1
+  ld a, dot_retbank
   ld d, retaddr_s
   ld b, acc_lo_s
   ld c, acc_hi_s
@@ -84,14 +82,14 @@ dot_nz:
   jmp d
 
 ; Копировать один байт: A=банк-источник, B=адрес источника,
-; C=адрес в scratch-банке, D=адрес возврата в банк 1.
+; C=адрес в scratch-банке, D=адрес возврата. Банк возврата — copy_retbank.
 copy_byte:
   st a, 0x3F
   ld a, b
   ldi b, 2
   st b, 0x3F
   st a, c
-  ldi a, 1
+  ld a, copy_retbank
   st a, 0x3F
   jmp d
 
@@ -108,6 +106,9 @@ read_byte_bank:
 call_bank:
   st a, 0x3F
   jmp b
+
+copy_retbank db 1
+dot_retbank db 1
 .bank 1
 main:
   ldi a, 5
@@ -131,7 +132,7 @@ copy_ret:
   cmp a, b
   jnz copy_loop
 
-  ldi a, 0xD0
+  ldi a, 0xE0
   ldi c, after_dot
   ldi d, 2
   jmp enter_dot

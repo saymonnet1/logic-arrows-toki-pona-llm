@@ -27,8 +27,8 @@ def write_case(base, x_q, h_q, weight_sm, expected):
     table = build_table()
     data = table + x_q.tolist() + h_q.tolist() + [0] * 16
     bank3 = [0] * 96 + list(weight_sm) + [0] * 16
-    abase = "0xC0" if base == "x" else "0xD0"
-    main_code = MAIN.replace("  ldi a, 0xD0", f"  ldi a, {abase}")
+    abase = "0xD0" if base == "x" else "0xE0"
+    main_code = MAIN.replace("  ldi a, 0xE0", f"  ldi a, {abase}")
     source = "\n".join([
         f"; real-model dot test [{base}]",
         COMMON,

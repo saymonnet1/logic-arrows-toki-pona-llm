@@ -39,7 +39,7 @@ copy_ret:
   cmp a, b
   jnz copy_loop
 
-  ldi a, 0xC0
+  ldi a, 0xD0
   ldi c, after_dot
   ldi d, 2
   jmp enter_dot
