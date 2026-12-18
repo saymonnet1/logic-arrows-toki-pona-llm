@@ -1,6 +1,6 @@
 ; full first GRU step for all 16 elements
 ; Вход: A=база активаций + 0x10 (0xD0=x, 0xE0=h), C=адрес возврата,
-; D=scratch-банк (2). Банк возврата — переменная dot_retbank.
+; D=scratch-банк (2). Банк возврата — переменная ret_bank.
 ; Результат после возврата: B=acc_lo, C=acc_hi (signed 16 bit).
 jmp main
 
@@ -74,7 +74,7 @@ dot_nz:
   inc d
   jnz dot_loop
 
-  ld a, dot_retbank
+  ld a, ret_bank
   ld d, retaddr_s
   ld b, acc_lo_s
   ld c, acc_hi_s
@@ -82,14 +82,14 @@ dot_nz:
   jmp d
 
 ; Копировать один байт: A=банк-источник, B=адрес источника,
-; C=адрес в scratch-банке, D=адрес возврата. Банк возврата — copy_retbank.
+; C=адрес в scratch-банке, D=адрес возврата. Банк возврата — ret_bank.
 copy_byte:
   st a, 0x3F
   ld a, b
   ldi b, 2
   st b, 0x3F
   st a, c
-  ld a, copy_retbank
+  ld a, ret_bank
   st a, 0x3F
   jmp d
 
@@ -107,8 +107,12 @@ call_bank:
   st a, 0x3F
   jmp b
 
-copy_retbank db 1
-dot_retbank db 1
+; Возврат в банк: A=банк, D=адрес; B/C сохраняются.
+return_bank:
+  st a, 0x3F
+  jmp d
+
+ret_bank db 1
 .bank 1
 main:
   ldi a, 7
@@ -118,13 +122,11 @@ main:
   jmp call_bank
 .bank 7
 bank7_main:
-  ldi a, 9
-  st a, dot_retbank
   clr a
   st a, elem7
 elem_loop7:
   ldi a, 9
-  st a, copy_retbank
+  st a, ret_bank
   ld a, elem7
   mov c, a
   ldi a, 9
@@ -136,7 +138,7 @@ elem_ret7:
   ldi c, 0xD0
   add c, a
   ldi a, 7
-  st a, copy_retbank
+  st a, ret_bank
   ldi b, htmp7
   ldi d, copy_h7_ret
   jmp copy_byte

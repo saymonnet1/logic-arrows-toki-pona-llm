@@ -27,8 +27,7 @@ bank7_main:
   ldi a, 4
   st a, 0x3E
   ldi a, 7
-  st a, copy_retbank
-  st a, dot_retbank
+  st a, ret_bank
 
   ldi a, 0
   st a, idx7

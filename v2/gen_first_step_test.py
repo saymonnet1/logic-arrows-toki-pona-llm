@@ -33,13 +33,11 @@ main:
 BANK7 = r'''
 .bank 7
 bank7_main:
-  ldi a, 9
-  st a, dot_retbank
   clr a
   st a, elem7
 elem_loop7:
   ldi a, 9
-  st a, copy_retbank
+  st a, ret_bank
   ld a, elem7
   mov c, a
   ldi a, 9
@@ -51,7 +49,7 @@ elem_ret7:
   ldi c, 0xD0
   add c, a
   ldi a, 7
-  st a, copy_retbank
+  st a, ret_bank
   ldi b, htmp7
   ldi d, copy_h7_ret
   jmp copy_byte
