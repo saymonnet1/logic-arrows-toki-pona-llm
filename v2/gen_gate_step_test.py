@@ -50,7 +50,6 @@ copy_ret:
   jnz copy_loop
 
   ldi a, 0xC0
-  ldi b, 1
   ldi c, after_dot
   ldi d, 2
   jmp enter_dot
@@ -151,7 +150,6 @@ def main():
         "  acc_lo_s db 0",
         "  acc_hi_s db 0",
         "  abase_s db 0",
-        "  retbank_s db 0",
         "  retaddr_s db 0",
         ".bank 4",
         db_lines(bank4, prefix="gate_step_bank4"),

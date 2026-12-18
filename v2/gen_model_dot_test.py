@@ -40,7 +40,6 @@ def write_case(base, x_q, h_q, weight_sm, expected):
         "  acc_lo_s db 0",
         "  acc_hi_s db 0",
         "  abase_s db 0",
-        "  retbank_s db 0",
         "  retaddr_s db 0",
         ".bank 3",
         db_lines(bank3, prefix=f"model_dot_{base}_bank3"),

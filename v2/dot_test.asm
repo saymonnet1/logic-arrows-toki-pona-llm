@@ -1,21 +1,20 @@
 ; dot-product microkernel test
-; Вход: A=база активаций (0xC0=x, 0xD0=h), B=банк возврата,
-; C=адрес возврата, D=scratch-банк (2).
+; Вход: A=база активаций (0xC0=x, 0xD0=h), C=адрес возврата,
+; D=scratch-банк (2). Возврат всегда в банк 1.
 ; Результат после возврата: B=acc_lo, C=acc_hi (signed 16 bit).
 jmp main
 
 enter_dot:
   st d, 0x3F
   st a, abase_s
-  st b, retbank_s
   st c, retaddr_s
   jmp dot
 
 dot:
-  ldi a, 0
+  clr a
   st a, acc_lo_s
   st a, acc_hi_s
-  ldi d, 0
+  clr d
 dot_loop:
   ldi c, 0xE0
   add c, d
@@ -44,14 +43,14 @@ dot_loop:
   sar b
   st b, sgn_s
   ld b, wmag_s
-
-  jmp dot_after_ports
-port_pad db 0,0,0,0,0,0
-dot_after_ports:
   mov a, c
   shl a
   shl a
   shl a
+
+  jmp dot_after_ports
+port_pad db 0,0,0,0,0,0
+dot_after_ports:
   or a, b
 
   ldi b, 0x80
@@ -77,7 +76,7 @@ dot_nz:
   cmp d, a
   jnz dot_loop
 
-  ld a, retbank_s
+  ldi a, 1
   ld d, retaddr_s
   ld b, acc_lo_s
   ld c, acc_hi_s
@@ -103,6 +102,12 @@ read_byte_bank:
   ld a, b
   st c, 0x3F
   jmp d
+
+; Вызвать код в другом банке: A=банк, B=адрес; C,D остаются аргументами.
+; Вызываемая процедура должна сама вернуться через read_byte_bank/return.
+call_bank:
+  st a, 0x3F
+  jmp b
 .bank 1
 main:
   ldi a, 5
@@ -127,7 +132,6 @@ copy_ret:
   jnz copy_loop
 
   ldi a, 0xD0
-  ldi b, 1
   ldi c, after_dot
   ldi d, 2
   jmp enter_dot
@@ -150,7 +154,6 @@ idx db 0
   acc_lo_s db 0
   acc_hi_s db 0
   abase_s db 0
-  retbank_s db 0
   retaddr_s db 0
 .bank 3
   dot_test_bank3_0 db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

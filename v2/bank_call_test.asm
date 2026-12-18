@@ -1,0 +1,144 @@
+; Вход: A=база активаций (0xC0=x, 0xD0=h), C=адрес возврата,
+; D=scratch-банк (2). Возврат всегда в банк 1.
+; Результат после возврата: B=acc_lo, C=acc_hi (signed 16 bit).
+jmp main
+
+enter_dot:
+  st d, 0x3F
+  st a, abase_s
+  st c, retaddr_s
+  jmp dot
+
+dot:
+  clr a
+  st a, acc_lo_s
+  st a, acc_hi_s
+  clr d
+dot_loop:
+  ldi c, 0xE0
+  add c, d
+  ld a, c
+  ldi b, 0x08
+  and b, a
+  ldi c, 0x07
+  and c, a
+  st b, sgn_s
+  st c, wmag_s
+
+  ld a, abase_s
+  add a, d
+  mov b, a
+  ld a, b
+  ldi b, 0x08
+  and b, a
+  ldi c, 0x07
+  and c, a
+
+  ld a, sgn_s
+  xor b, a
+  neg b
+  sar b
+  sar b
+  sar b
+  st b, sgn_s
+  ld b, wmag_s
+  mov a, c
+  shl a
+  shl a
+  shl a
+
+  jmp dot_after_ports
+port_pad db 0,0,0,0,0,0
+dot_after_ports:
+  or a, b
+
+  ldi b, 0x80
+  add b, a
+  ld a, b
+
+  ld b, sgn_s
+  test a
+  jnz dot_nz
+  clr b
+dot_nz:
+  xor a, b
+  sub a, b
+  ld c, acc_lo_s
+  add c, a
+  st c, acc_lo_s
+  ld c, acc_hi_s
+  adc c, b
+  st c, acc_hi_s
+
+  inc d
+  ldi a, 16
+  cmp d, a
+  jnz dot_loop
+
+  ldi a, 1
+  ld d, retaddr_s
+  ld b, acc_lo_s
+  ld c, acc_hi_s
+  st a, 0x3F
+  jmp d
+
+; Копировать один байт: A=банк-источник, B=адрес источника,
+; C=адрес в scratch-банке, D=адрес возврата в банк 1.
+copy_byte:
+  st a, 0x3F
+  ld a, b
+  ldi b, 2
+  st b, 0x3F
+  st a, c
+  ldi a, 1
+  st a, 0x3F
+  jmp d
+
+; Прочитать байт: A=банк, B=адрес, C=банк возврата, D=адрес возврата.
+; Результат в A. C должен содержать банк возврата (обычно 1).
+read_byte_bank:
+  st a, 0x3F
+  ld a, b
+  st c, 0x3F
+  jmp d
+
+; Вызвать код в другом банке: A=банк, B=адрес; C,D остаются аргументами.
+; Вызываемая процедура должна сама вернуться через read_byte_bank/return.
+call_bank:
+  st a, 0x3F
+  jmp b
+.bank 1
+main:
+  ldi a, 4
+  st a, 0x3E
+  ldi a, 6
+  ldi b, bank6_add
+  ldi c, 7
+  ldi d, 5
+  jmp call_bank
+
+bank_ret:
+  st b, 0x3A
+  ldi a, 0
+  st a, 0x3B
+  hlt
+
+.bank 2
+  pad db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  pad2 db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  pad3 db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+  wmag_s db 0
+  sgn_s db 0
+  acc_lo_s db 0
+  acc_hi_s db 0
+  abase_s db 0
+  retaddr_s db 0
+
+.bank 6
+bank6_add:
+  mov b, c
+  add b, d
+  ldi a, 1
+  ldi c, 1
+  ldi d, bank_ret
+  jmp read_byte_bank
