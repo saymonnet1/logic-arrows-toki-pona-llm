@@ -5,3 +5,4 @@ pip-torch.log
 data/*.parquet
 data/processed/
 results/*.log
+data/v2_processed/

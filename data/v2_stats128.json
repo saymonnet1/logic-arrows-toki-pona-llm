@@ -1,0 +1,9 @@
+{
+  "vocab_size": 128,
+  "train_sentences": 60017,
+  "val_sentences": 2904,
+  "train_tokens": 899740,
+  "val_tokens": 43554,
+  "train_unknown_rate": 0.05936492764576433,
+  "val_unknown_rate": 0.06963769114203058
+}

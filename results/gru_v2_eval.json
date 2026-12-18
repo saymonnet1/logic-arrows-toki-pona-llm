@@ -1,0 +1,14 @@
+{
+  "vocab_size": 128,
+  "hidden_size": 16,
+  "params": 3584,
+  "qat_ppl": 14.291039006596556,
+  "act8_ppl": 14.292635698529988,
+  "act4_ppl": 14.781422494290926,
+  "fixedpoint_ppl": 14.30444919641355,
+  "fixedpoint_sample": "jan <unk> li lon ma tomo <unk>.",
+  "samples": {
+    "act8": "jan <unk> li toki e toki.",
+    "act4": "jan <unk> li toki e toki pi ma tomo <unk>."
+  }
+}
