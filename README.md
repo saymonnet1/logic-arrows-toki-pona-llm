@@ -70,6 +70,11 @@ ARROWS_COMPILER=/path/to/arrows-compiler node tools/make_arrows.mjs
 Проверено: 0 ошибок, 32730 байт; байты совпадают с локальной сборкой
 (локальный компилятор добавляет только нулевой хвост до 32 КБ).
 
+### Открытие `.arrows` в игре
+
+Файл `.arrows` можно открыть в игре при помощи плагина
+[Logic-Arrows-Saver](https://github.com/saymonnet1/Logic-Arrows-Saver?tab=readme-ov-file).
+
 ## Проверка
 
 Автоматическая проверка чата на локальном эмуляторе:
